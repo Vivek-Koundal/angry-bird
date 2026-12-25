@@ -25,6 +25,8 @@ export interface MurmurationWordmarkProps {
   flyFor?: number
   /** Seconds each formation holds once formed. */
   holdFor?: number
+  /** Called once the first formation reaches its hold phase. */
+  onFormationComplete?: () => void
   /** Show the reed line along the bottom. */
   reeds?: boolean
   /** The pointer is a hawk the flock flees. */
@@ -181,6 +183,7 @@ export default function MurmurationWordmark({
   palette,
   flyFor = 7,
   holdFor = 3.2,
+  onFormationComplete,
   reeds = true,
   interactive = true,
   fontFamily = SANS_STACK,
@@ -192,8 +195,8 @@ export default function MurmurationWordmark({
   const formations = [word]
   const rootRef = React.useRef<HTMLDivElement | null>(null)
   const canvasRef = React.useRef<HTMLCanvasElement | null>(null)
-  const opts = React.useRef({ flyFor, holdFor, interactive })
-  opts.current = { flyFor, holdFor, interactive }
+  const opts = React.useRef({ flyFor, holdFor, interactive, onFormationComplete })
+  opts.current = { flyFor, holdFor, interactive, onFormationComplete }
   const key = [
     word,
     birds,
@@ -228,6 +231,7 @@ export default function MurmurationWordmark({
     let phase = new Float32Array(0)
     let targets: FormationTarget[] = []
     let activeFormation = -1
+    let formationNotified = false
     let hx = -1e5
     let hy = -1e5
     let last = performance.now()
@@ -351,10 +355,12 @@ export default function MurmurationWordmark({
       const cycleTime = clock % Math.max(1, cycle)
       let formationIndex = -1
       let pull = 0
+      let formationCompleteThisFrame = false
 
       if (reduced) {
         formationIndex = 0
         pull = 1
+        formationCompleteThisFrame = true
       } else if (cycleTime >= fly) {
         const formationTime = cycleTime - fly
         formationIndex = Math.min(
@@ -373,6 +379,7 @@ export default function MurmurationWordmark({
               (phaseTime - FORMATION_SECONDS - hold) / SCATTER_SECONDS,
             )
         }
+        formationCompleteThisFrame = phaseTime >= FORMATION_SECONDS
       }
 
       if (formationIndex >= 0 && formationIndex !== activeFormation) {
@@ -477,6 +484,11 @@ export default function MurmurationWordmark({
         ctx.stroke()
       }
       ctx.globalAlpha = 1
+
+      if (formationCompleteThisFrame && !formationNotified) {
+        formationNotified = true
+        options.onFormationComplete?.()
+      }
     }
 
     const onMove = (event: PointerEvent) => {

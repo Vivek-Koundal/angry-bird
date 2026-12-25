@@ -20,7 +20,7 @@
   z-index: -2;
   display: block;
   object-fit: cover;
-  animation: video-reveal 4s ease-out both;
+  animation: video-reveal 6s ease-out both;
 }
 
 .video-page__scrim {

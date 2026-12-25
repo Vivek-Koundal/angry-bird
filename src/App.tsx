@@ -16,6 +16,7 @@ function AppRoutes() {
   const audioRef = useRef<HTMLAudioElement>(null)
   const [audioReady, setAudioReady] = useState(false)
   const [audioMessage, setAudioMessage] = useState("Loading song…")
+  const [formationComplete, setFormationComplete] = useState(false)
   const navigate = useNavigate()
   const location = useLocation()
 
@@ -58,9 +59,13 @@ function AppRoutes() {
                 preset="dusk"
                 flyFor={3.5}
                 holdFor={2.8}
+                onFormationComplete={() => setFormationComplete(true)}
                 reeds
               >
-                <div className="song-player" data-interactive>
+                <div
+                  className={`song-player${formationComplete ? " song-player--visible" : ""}`}
+                  data-interactive
+                >
                   <button
                     className="song-player__button"
                     type="button"

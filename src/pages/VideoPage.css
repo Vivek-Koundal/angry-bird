@@ -23,6 +23,12 @@
   animation: video-reveal 6s ease-out both;
 }
 
+@media (max-aspect-ratio: 4 / 5) {
+  .video-page__background {
+    object-fit: contain;
+  }
+}
+
 .video-page__scrim {
   z-index: -1;
   background: linear-gradient(180deg, rgb(5 8 14 / 28%), transparent 32%, rgb(5 8 14 / 12%));

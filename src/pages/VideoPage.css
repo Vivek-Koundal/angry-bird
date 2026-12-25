@@ -1,0 +1,105 @@
+.video-page {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+  background: #07090d;
+}
+
+.video-page__background,
+.video-page__scrim {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.video-page__background {
+  z-index: -2;
+  display: block;
+  object-fit: cover;
+  animation: video-reveal 2s ease-out both;
+}
+
+.video-page__scrim {
+  z-index: -1;
+  background: linear-gradient(180deg, rgb(5 8 14 / 28%), transparent 32%, rgb(5 8 14 / 12%));
+  pointer-events: none;
+}
+
+.video-page__back {
+  position: absolute;
+  top: max(20px, env(safe-area-inset-top));
+  left: max(20px, env(safe-area-inset-left));
+  display: inline-flex;
+  min-width: 48px;
+  min-height: 48px;
+  align-items: center;
+  gap: 9px;
+  padding: 10px 16px;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 500;
+  background: rgb(255 255 255 / 13%);
+  border: 1px solid rgb(255 255 255 / 42%);
+  border-radius: 999px;
+  cursor: pointer;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  transition: background-color 160ms ease, transform 160ms ease;
+}
+
+.video-page__back:hover {
+  background: rgb(255 255 255 / 23%);
+}
+
+.video-page__back:active {
+  transform: scale(0.98);
+}
+
+.video-page__back:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 4px;
+}
+
+.video-page__back svg {
+  width: 17px;
+  height: 17px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.8;
+}
+
+.video-page__error {
+  position: absolute;
+  right: 20px;
+  bottom: max(20px, env(safe-area-inset-bottom));
+  left: 20px;
+  margin: 0;
+  color: #fff;
+  font-size: 14px;
+  text-align: center;
+  text-shadow: 0 1px 8px #000;
+}
+
+@keyframes video-reveal {
+  from {
+    opacity: 0.25;
+    filter: brightness(0.55);
+  }
+
+  to {
+    opacity: 1;
+    filter: brightness(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .video-page__background {
+    animation-duration: 0.01ms;
+  }
+}

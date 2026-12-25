@@ -1,0 +1,99 @@
+.landing {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+  background: linear-gradient(
+    180deg,
+    #26374e 0%,
+    #4c4952 36%,
+    #8c6b6a 58%,
+    #d68c6e 79%,
+    #f0a071 100%
+  );
+}
+
+.song-player {
+  position: absolute;
+  z-index: 1;
+  right: 0;
+  bottom: max(24px, env(safe-area-inset-bottom));
+  left: 0;
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  padding: 0 20px;
+}
+
+.song-player__button {
+  display: inline-flex;
+  min-width: 48px;
+  min-height: 48px;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 14px 22px;
+  color: #fff;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.015em;
+  background: linear-gradient(135deg, rgb(255 255 255 / 24%), rgb(255 255 255 / 9%));
+  border: 1px solid rgb(255 255 255 / 58%);
+  border-radius: 999px;
+  box-shadow: 0 12px 36px rgb(22 17 21 / 24%), inset 0 1px 0 rgb(255 255 255 / 22%);
+  cursor: pointer;
+  backdrop-filter: blur(18px) saturate(145%);
+  -webkit-backdrop-filter: blur(18px) saturate(145%);
+  text-shadow: 0 1px 8px rgb(0 0 0 / 35%);
+  transition: background-color 160ms ease, border-color 160ms ease, transform 160ms ease;
+}
+
+.song-player__button:hover:not(:disabled) {
+  background: linear-gradient(135deg, rgb(255 255 255 / 34%), rgb(255 255 255 / 16%));
+  border-color: rgb(255 255 255 / 86%);
+}
+
+.song-player__button:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.song-player__button:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 4px;
+}
+
+.song-player__button:disabled {
+  opacity: 0.68;
+  cursor: not-allowed;
+}
+
+.song-player__button svg {
+  width: 18px;
+  height: 18px;
+  flex: 0 0 auto;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.8;
+}
+
+.song-player__status {
+  min-height: 1em;
+  color: rgb(255 255 255 / 88%);
+  font-size: 12px;
+  line-height: 1.3;
+  letter-spacing: 0.035em;
+  text-align: center;
+  text-shadow: 0 1px 8px rgb(0 0 0 / 65%);
+}
+
+@media (max-width: 480px) {
+  .song-player__button {
+    max-width: 100%;
+    padding: 13px 18px;
+    font-size: 14px;
+  }
+}
